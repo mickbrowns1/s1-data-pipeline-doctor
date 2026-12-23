@@ -54,6 +54,17 @@ loosely follows [Keep a Changelog](https://keepachangelog.com/).
   than one site container is running, since Doctor otherwise finds the site by its
   image. (2026-11-17)
 
+- **Install guide Rev. 9** (`DPM-DR Installv9.pdf`, replacing Rev. 8). New section *Take the
+  site down and rebuild it from a new .env*: when to use it (expired token, rotated
+  credentials, a new image, or moving the host to a different site), what to record first,
+  taking the container down with a rollback copy, setting the old `.env` and Compose file
+  aside (Doctor reuses an existing `~/ai-data-pipelines.env` without asking and overwrites
+  the Compose file), removing the `observo-data` volume only for a different site,
+  declining the default-yes "Rebuild it exactly as it was?" prompt, verifying, and cleaning
+  up or rolling back. Three Troubleshooting rows cover the reused `.env`, an expired token
+  on rebuild, and the recipe prompt. The procedure was written from the script and has not
+  yet been run end to end; the guide says so. (2026-12-22)
+
 - **Install guide Rev. 8** (`DPM-DR Installv8.pdf`, replacing Rev. 7). The guide is
   restructured as the current install guide: the body describes how a new site is built
   today, and everything about older builds moved to a new closing section, *Updating to
